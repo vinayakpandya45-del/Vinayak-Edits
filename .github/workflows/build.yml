@@ -30,7 +30,7 @@ jobs:
         run: |
           unzip -o Vinayak_Edits_Android_Starter.zip -d source
 
-      - name: Fix Java Kotlin Compatibility
+      - name: Fix Kotlin and Java
         run: |
           python3 - <<'PY'
           p = "source/app/build.gradle.kts"
@@ -46,6 +46,15 @@ jobs:
               }
               buildFeatures { compose = true }"""
           )
+          open(p, "w").write(s)
+
+          p = "source/app/src/main/java/com/vinayakedits/app/MainActivity.kt"
+          s = open(p).read()
+          if "import androidx.activity.compose.setContent" not in s:
+              s = s.replace(
+                  "import androidx.activity.ComponentActivity",
+                  "import androidx.activity.ComponentActivity\nimport androidx.activity.compose.setContent"
+              )
           open(p, "w").write(s)
           PY
 
